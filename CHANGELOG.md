@@ -2,6 +2,16 @@
 
 All notable changes to The Skill Pack are documented in this file.
 
+## [1.2.1] - 2026-12-20
+
+### Added
+- `.gitattributes` (`* text=auto eol=lf`) so LF line endings are preserved on every checkout, including Windows clones.
+- `.gitignore` for Python caches, OS metadata, and temporary files.
+- README section **Install from GitHub** with clone and copy commands for installing `skills/*` on another machine.
+
+### Changed
+- README skill table wording for `skill-authoring` aligned with the skill text (`attribution-free`).
+
 ## [1.2.0] - 2026-12-20
 
 ### Added

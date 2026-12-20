@@ -26,7 +26,7 @@ The pack follows the open Agent Skills folder format. A `SKILL.md` and its sibli
 | `testing-and-qa` | Design, run, or audit test suites, browser QA, and benchmarks | Test strategy, flake elimination, E2E verification, or benchmark rigor is central |
 | `devops-and-operations` | Build/review CI/CD, containers, deployments, and operational scripts | Reproducible builds, release safety, rollbacks, or infra config is central |
 | `docs-and-governance` | Write or audit READMEs, ADRs, runbooks, API references, and changelogs | Documentation clarity, doc-to-code drift, or link hygiene is the focus |
-| `skill-authoring` | Design, refactor, and audit portable, watermark-free Agent Skills | Creating or maintaining skills in this pack's format and hygiene rules |
+| `skill-authoring` | Design, refactor, and audit portable, attribution-free Agent Skills | Creating or maintaining skills in this pack's format and hygiene rules |
 
 The audit skill routes focused scans into its profile matrix. A focused profile follows relevant paths across the full application; it does not only inspect files with matching names. The zero-trust skill applies when security boundaries are central. The workflow skill is for making a requested change. The review skill reports findings and does not make fixes unless asked.
 
@@ -69,6 +69,41 @@ When more than one skill applies, use the smallest relevant set. Treat their ins
 python evals/verify_pack.py
 ```
 
+## Install from GitHub (for an AI agent on another machine)
+
+Repository: `AlfieeLawrence/The-skill-pack` on GitHub. Only the `skills/` folder is installed; each direct subfolder of `skills/` is one self-contained skill (a `SKILL.md` plus optional `references/`), written in pure Markdown with no scripts and no external URLs.
+
+1. Clone the repository (or download and extract the repository ZIP):
+
+```bash
+git clone https://github.com/AlfieeLawrence/The-skill-pack.git
+```
+
+2. Copy every folder inside `The-skill-pack/skills/` into the target client's skills directory (see the client table below). Keep each skill folder intact, including its `references/`. Do not copy the `skills/` folder itself as a single nested folder, and do not copy `README.md`, `CHANGELOG.md`, or `evals/` into a skills directory.
+
+**Windows (PowerShell), user-wide `~/.agents/skills`:**
+
+```powershell
+$dest = Join-Path $env:USERPROFILE '.agents\skills'
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Copy-Item -Path '.\The-skill-pack\skills\*' -Destination $dest -Recurse -Force
+Get-ChildItem $dest -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') } | Select-Object -ExpandProperty Name
+```
+
+**macOS / Linux, user-wide `~/.agents/skills`:**
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R The-skill-pack/skills/. ~/.agents/skills/
+ls ~/.agents/skills/*/SKILL.md
+```
+
+Replace `~/.agents/skills` with another client's skills directory from the table below if needed (for example `~/.augment/skills` or `~/.cursor/skills`).
+
+3. Before installing on a sensitive or controlled machine, run `python evals/verify_pack.py` from the cloned repository (Python 3 standard library only) and confirm `RESULT: ALL CHECKS PASSED`.
+
+4. Reload the client or start a new session, then confirm the 15 skills are discovered and can be invoked by name. If a same-named skill already exists in the target directory, review it before overwriting.
+
 ## Using with AI clients
 
 Keep each skill folder intact when copying or uploading it. If a client only accepts one file, include the relevant reference files in the prompt or paste them when needed. After adding local skills, use the client’s refresh/reload action or start a fresh session, then invoke the skill by name and confirm it appears in that client.
@@ -89,6 +124,8 @@ Paths and features can change. Consult current official docs before installing t
 
 ```text
 The-skill-pack/
+├── .gitattributes
+├── .gitignore
 ├── README.md
 ├── CHANGELOG.md
 ├── skills/
