@@ -1,6 +1,6 @@
 ---
 name: engineering-workflow
-description: Plan, implement, debug, refactor, and verify a requested software change from requirements through handoff. Use when asked to build or fix a feature, resolve a bug, make a scoped refactor, or produce an implementation plan. For a finding-only review use change-review; for a full product audit use full-stack-audit.
+description: Plan, implement, debug, refactor, and verify a requested software change from requirements through handoff. Use when asked to build or fix a feature, resolve a bug, make a scoped refactor, or produce an implementation plan. For a finding-only review use change-review; for a full product audit use full-stack-audit; for Git branching, pull-request flow, or history repair use git-and-version-control.
 ---
 
 # Engineering Workflow

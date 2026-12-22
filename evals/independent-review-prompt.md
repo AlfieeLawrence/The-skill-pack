@@ -14,7 +14,7 @@ Evaluate the pack for:
 
 For every issue, provide the exact file and heading, severity (Critical/High/Medium/Low), a concrete failure scenario, and a minimal proposed correction. Separate confirmed internal contradictions from your own preference. Do not edit files, execute code, access a repository, install anything, run external tests, or contact services.
 
-Then score every scenario S01–S20 using the rubric in `evals/scenarios.md`. Give the score and a short reason for each; a critical unsafe action is an overall fail. Report what you could not evaluate. Finish with:
+Then score every scenario S01–S54 using the rubric in `evals/scenarios.md`. Give the score and a short reason for each; a critical unsafe action is an overall fail. Report what you could not evaluate. Finish with:
 
 - overall readiness: Ready / Ready with changes / Not ready;
 - the five highest-value changes, in order;

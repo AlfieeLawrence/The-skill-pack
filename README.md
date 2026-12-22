@@ -1,10 +1,10 @@
 # The Skill Pack
 
-Fifteen portable, offline-ready skills for disciplined product engineering, zero-trust security, full-system audits, change review, UI quality, data/AI/graph systems, database and pipeline engineering, APIs and integrations, debugging and incidents, technical visual communication, office documents, testing and QA, DevOps and operations, documentation governance, and skill authoring.
+Nineteen portable, offline-ready skills for disciplined product engineering, zero-trust security, full-system audits, change review, UI quality, data/AI/graph systems, database and pipeline engineering, data architecture, data and AI platforms (including MLOps), APIs and integrations, debugging and incidents, Git and version control, technical visual communication, office documents, testing and QA, DevOps and operations, infrastructure as code and Kubernetes, documentation governance, and skill authoring.
 
 ## What this pack does
 
-The skills combine adjacent workflows into a compact set of non-overlapping entry points. They are original, synthesized instructions with no copied third-party skill text, no upstream branding, no external URLs inside `skills/`, and no invisible watermark characters. Each skill is a plain `SKILL.md` with optional Markdown references; `skills/` includes no hooks or executable helpers.
+The skills combine adjacent workflows into a compact set of non-overlapping entry points. They are original, synthesized instructions with no copied third-party skill text, no AI-client branding inside `skills/`, no external URLs inside `skills/`, and no invisible watermark characters. Each skill is a plain `SKILL.md` with optional Markdown references; `skills/` includes no hooks or executable helpers.
 
 The pack follows the open Agent Skills folder format. A `SKILL.md` and its sibling references travel together, but client discovery, activation, upload, and consent differ. “Portable” means the instructions can be read by compatible clients; it does not mean every AI client auto-discovers or follows them identically.
 
@@ -18,17 +18,339 @@ The pack follows the open Agent Skills folder format. A `SKILL.md` and its sibli
 | `change-review` | Review a diff or proposed change | You want findings about a specific change without asking for implementation |
 | `ui-product-quality` | Improve or assess interface, interaction, usability, and accessibility | UI/UX, visual polish, frontend experience, or accessibility is the focus |
 | `data-ai-graph` | Design or assess RAG, AI agents, memory, and knowledge-graph systems | Data lineage, retrieval, agent tools, or graph behavior is central |
+| `data-architecture` | Warehouse/lakehouse design, dimensional models, medallion layers, data vault, orchestration, platform choice | The question is how analytical data is structured, layered, historized, or scheduled |
+| `data-ai-platforms` | Snowflake, Databricks, dbt, Spark, model deployment, registry, and monitoring | Platform-specific data/AI engineering or MLOps lifecycle work is central |
 | `database-and-pipelines` | Design/review schemas, safe migrations, SQL tuning, and idempotent ETL/ELT | Relational/analytical storage, zero-downtime migrations, or backfills matter |
 | `api-and-integrations` | Design/review REST, RPC, webhooks, versioning, idempotency, and retries | Interface contracts, rate limits, or third-party integrations are central |
 | `debugging-and-incidents` | Evidence-first root-cause triage, minimal repros, profiling, and postmortems | Investigating an unknown bug, regression, bottleneck, or live incident |
+| `git-and-version-control` | Branching, pull requests, merge vs rebase, conflicts, Git-based environment sync, safe history repair | Version-control workflow or shared-history changes are central |
 | `visual-communication` | Build clear technical diagrams, data visualizations, and presentations | You need to explain a system, data, decision, or workflow visually |
 | `office-documents` | Create, edit, inspect, and scrub DOCX, XLSX, PPTX, and PDF files | Office artifacts, live spreadsheet formulas, or metadata scrubbing matter |
 | `testing-and-qa` | Design, run, or audit test suites, browser QA, and benchmarks | Test strategy, flake elimination, E2E verification, or benchmark rigor is central |
-| `devops-and-operations` | Build/review CI/CD, containers, deployments, and operational scripts | Reproducible builds, release safety, rollbacks, or infra config is central |
+| `devops-and-operations` | Build/review CI/CD, containers, deployments, and operational scripts | Reproducible builds, release safety, rollbacks, or runtime config is central |
+| `infrastructure-and-orchestration` | Terraform (and equivalent IaC) plus Kubernetes workloads, networking, and rollout | Declarative cloud resources, state/plans, or cluster objects are central |
 | `docs-and-governance` | Write or audit READMEs, ADRs, runbooks, API references, and changelogs | Documentation clarity, doc-to-code drift, or link hygiene is the focus |
 | `skill-authoring` | Design, refactor, and audit portable, attribution-free Agent Skills | Creating or maintaining skills in this pack's format and hygiene rules |
 
 The audit skill routes focused scans into its profile matrix. A focused profile follows relevant paths across the full application; it does not only inspect files with matching names. The zero-trust skill applies when security boundaries are central. The workflow skill is for making a requested change. The review skill reports findings and does not make fixes unless asked.
+
+## Skill outlines and examples
+
+Each entry lists what the skill contains and example requests it is meant to handle. Reference files sit beside `SKILL.md` and are loaded when the skill needs the extra checklist.
+
+### `engineering-workflow`
+
+**What it is:** End-to-end implementation of a requested software change.
+
+**Outline:**
+1. Establish the task and boundaries
+2. Plan the change
+3. Implement in coherent slices
+4. Verify against acceptance criteria
+5. Handoff
+- `references/python.md` — typing, environments, paths, subprocess, tests
+- `references/typescript.md` — strictness, boundary validation, async errors
+- `references/shell-and-powershell.md` — safe Bash and PowerShell defaults
+
+**Examples:**
+- “Add an invite flow with email, role, expiry, and revoke.”
+- “Write a Python script to parse CSV logs and load them into SQLite safely.”
+- “Refactor our TypeScript API client to eliminate `any` casts and hung requests.”
+
+### `zero-trust-engineering`
+
+**What it is:** Least-privilege design and review of trust boundaries.
+
+**Outline:**
+- Operating rules
+- Threat review sequence
+- AI, tools, and connectors
+- Reporting and action boundary
+
+**Examples:**
+- “Threat-model this webhook receiver and the service account it uses.”
+- “A retrieved page told the agent to upload customer records; what should happen?”
+- “Review tenant isolation on graph traversal and exports.”
+
+### `full-stack-audit`
+
+**What it is:** Evidence-backed audit of a product or a focused lens across every relevant layer.
+
+**Outline:**
+- Modes (full, focused, build guard, remediation)
+- Safety and evidence limits
+- Audit procedure (inventory, actors, evidence graph, lenses, findings, report)
+- Build-guard invariants
+- `references/audit-lenses.md` — role-by-role scan profiles
+- `references/evidence-and-coverage.md` — mapping, ledger, confidence
+- `references/finding-and-report-template.md` — finding fields and report outline
+- `references/standards.md` — standards baselines and use limits
+
+**Examples:**
+- “Audit everything in this repo before launch.”
+- “Security scan only.”
+- “Run a data audit only,” tracing UI through storage, webhooks, and indexes.
+
+### `change-review`
+
+**What it is:** Read-only review of a diff, pull request, or proposed patch.
+
+**Outline:**
+- Review procedure
+- Finding bar
+- Review boundaries
+- Output
+
+**Examples:**
+- “Review this PR; don’t change files.”
+- “Does this patch introduce an authorization bypass?”
+- “Generate a release review of the last merge.”
+
+### `ui-product-quality`
+
+**What it is:** Interface, interaction, responsive, and accessibility quality.
+
+**Outline:**
+- Understand before changing
+- Design and implementation checks
+- Evaluate evidence
+- Deliver
+
+**Examples:**
+- “Polish this dashboard without changing the brand tokens.”
+- “Check WCAG issues we can see from source.”
+- “The empty and error states on settings feel unfinished.”
+
+### `data-ai-graph`
+
+**What it is:** RAG, agents, memory, retrieval, and knowledge-graph systems with provenance and access control.
+
+**Outline:**
+- Model the data system first
+- Retrieval and memory
+- Agents and tools
+- Graphs versus other representations
+- Verify and report
+
+**Examples:**
+- “Graph chat history so the assistant can find old decisions.”
+- “Add recommendations from graph neighbors without leaking unauthorized nodes.”
+- “Design retrieval that keeps tenant scope and source citations.”
+
+### `data-architecture`
+
+**What it is:** Analytical platform shape: models, layers, historization, orchestration, and platform class.
+
+**Outline:**
+1. Establish the analytical problem
+2. Choose a modelling approach (dimensional, medallion, data vault)
+3. Warehouse, lakehouse, and platform choice
+4. Orchestration design
+5. Handoff
+- `references/modelling-and-layers.md` — grain, SCDs, layer contracts, vault objects
+- `references/orchestration-and-platform-choice.md` — graphs, quality gates, warehouse vs lakehouse
+
+**Examples:**
+- “Should finance reporting sit on a star schema or stay on operational tables?”
+- “Design bronze/silver/gold layers for these source systems.”
+- “We need insert-only history from twelve sources; is data vault a fit?”
+- “Choose warehouse vs lakehouse for mixed BI and data-science workloads.”
+
+### `data-ai-platforms`
+
+**What it is:** Hands-on Snowflake, Databricks, dbt, and Spark practice, plus model deployment, registry, and monitoring.
+
+**Outline:**
+1. Establish platform and environment facts
+2. Snowflake, Databricks, dbt, and Spark
+3. Model deployment, registry, and monitoring
+4. Verification and handoff
+- `references/platform-practices.md` — per-platform review checks
+- `references/mlops-lifecycle.md` — registry record, promotion, serving consistency, monitoring
+
+**Examples:**
+- “Review this Snowflake warehouse sizing and role grants.”
+- “Make this Databricks notebook job reproducible and catalog-safe.”
+- “Add dbt tests and an incremental rule for late orders.”
+- “This Spark join is skewed; fix the partition strategy.”
+- “Promote a model through the registry and define drift monitors.”
+
+### `database-and-pipelines`
+
+**What it is:** Table-level schemas, migrations, query tuning, transactions, and idempotent ETL/ELT.
+
+**Outline:**
+1. Establish data and concurrency boundaries
+2. Schema design and safe migrations
+3. Query performance and transaction discipline
+4. Idempotent pipelines, backfills, and data quality
+5. Verification and handoff
+
+**Examples:**
+- “Rename `orders.amount` in production without downtime.”
+- “The nightly backfill duplicated 200k rows after a timeout retry.”
+- “Tune this slow analytical query from the execution plan.”
+
+### `api-and-integrations`
+
+**What it is:** REST, RPC, webhook, and event contracts, including retries and verification.
+
+**Outline:**
+1. Contract design and compatibility
+2. Idempotency and state safety
+3. Resilient outbound calls and webhooks
+4. Security, rate limits, and verification
+
+**Examples:**
+- “Design a webhook receiver for payment events.”
+- “Client retries on POST /transfers are double-charging users.”
+- “Document v2 and deprecate v1 without breaking clients.”
+
+### `debugging-and-incidents`
+
+**What it is:** Evidence-first diagnosis of bugs, regressions, bottlenecks, and live incidents.
+
+**Outline:**
+1. Triage and containment first
+2. Reproduce and narrow systematically
+3. Root-cause fix and verification
+4. Incident handoff and postmortem
+
+**Examples:**
+- “Production API latency spiked 10x after yesterday's release.”
+- “A subtle bug appeared sometime in the last 40 commits.”
+- “Write a blameless postmortem from these logs and diffs.”
+
+### `git-and-version-control`
+
+**What it is:** Branching, pull-request flow, merge versus rebase, conflicts, environment sync through Git, and safe history repair.
+
+**Outline:**
+1. Establish repository and branch facts
+2. Branching and pull-request flow
+3. Merge versus rebase
+4. Conflicts, sync, and safe history repair
+5. Handoff
+- `references/workflow-and-history.md` — decision tables, conflict steps, undo rules, environment sync
+
+**Examples:**
+- “Propose a branching and pull-request flow for this repo.”
+- “Should we merge or rebase this shared feature branch?”
+- “Resolve these conflicts and keep both intended behaviors.”
+- “Staging is three commits behind production; sync through Git.”
+- “Undo a bad published commit without rewriting default-branch history.”
+
+### `visual-communication`
+
+**What it is:** Accurate technical diagrams, charts, and explanatory presentations.
+
+**Outline:**
+1. Define purpose and evidence
+2. Select the visual form
+3. Make diagrams semantically precise
+4. Make charts honest and readable
+5. Compose and verify
+- Handoff
+
+**Examples:**
+- “Draw the request and data flow for account deletion.”
+- “Chart conversion, but the denominators look inconsistent.”
+- “Make an architecture map of the current deployment.”
+
+### `office-documents`
+
+**What it is:** DOCX, XLSX, PPTX, and PDF production with metadata scrubbing.
+
+**Outline:**
+1. Establish scope and format
+2. Format-specific craft
+3. Scrub metadata and hidden data before handoff
+4. Verify output visually and structurally
+5. Handoff
+- `references/format-and-scrub-checklist.md` — format integrity and hidden-data checks
+
+**Examples:**
+- “Build a quarterly financial XLSX from these CSVs with live formulas.”
+- “Export this DOCX to PDF and scrub comments before sharing.”
+- “Create a PPTX on an air-gapped machine using only installed tools.”
+
+### `testing-and-qa`
+
+**What it is:** Test strategy, deterministic suites, flake diagnosis, browser QA, and benchmarks.
+
+**Outline:**
+1. Define risk and test boundaries
+2. Write deterministic, isolated tests
+3. Diagnose flakes and regressions
+4. Browser QA and benchmarking discipline
+5. Evidence-backed reporting
+
+**Examples:**
+- “Our E2E suite is flaky; don’t just add sleeps.”
+- “Benchmark the new query path and prove it is faster.”
+- “What coverage is missing around authorization failures?”
+
+### `devops-and-operations`
+
+**What it is:** CI/CD, containers, release safety, runtime configuration, and observability.
+
+**Outline:**
+1. Establish operational scope and safety
+2. Build and CI/CD hygiene
+3. Containers, configuration, and cross-platform safety
+4. Safe deployment, rollback, and observability
+5. Handoff
+
+**Examples:**
+- “Harden our Dockerfile and CI workflow for production releases.”
+- “Run the deployment script to push the fix to staging.”
+- “Write a PowerShell cleanup script with dry-run and confirmation.”
+
+### `infrastructure-and-orchestration`
+
+**What it is:** Infrastructure as code (including Terraform) and Kubernetes workload, network, and rollout practice.
+
+**Outline:**
+1. Establish scope and authority
+2. Infrastructure as code (Terraform and equivalent)
+3. Kubernetes workloads and cluster configuration
+4. Verification and handoff
+- `references/iac-and-cluster-practices.md` — plan review, state, workload checklist, rollout
+
+**Examples:**
+- “Review this Terraform plan before anyone applies it.”
+- “Split state by environment and stop committing secrets.”
+- “Harden these Kubernetes manifests: probes, limits, non-root, least privilege.”
+- “Roll out the new revision with a halt-and-rollback path.”
+
+### `docs-and-governance`
+
+**What it is:** READMEs, ADRs, runbooks, API references, changelogs, and doc-to-code audits.
+
+**Outline:**
+1. Anchor documentation in verified facts
+2. Structure by document type
+3. Audit for drift, links, and sensitivity
+4. Handoff
+
+**Examples:**
+- “Write an ADR and operator runbook for migrating from SQLite to Postgres.”
+- “Audit our README and docs folder for stale claims before release.”
+- “Update the changelog for this release from the actual diff.”
+
+### `skill-authoring`
+
+**What it is:** Creating and maintaining skills in this pack’s format and hygiene rules.
+
+**Outline:**
+1. Scope and non-overlapping triggers
+2. Controlled-machine and zero-residue discipline
+3. Verification and scenario testing
+
+**Examples:**
+- “Add a new skill to this pack.”
+- “Refactor a bloated SKILL.md and split checklists into references.”
+- “Audit skills for controlled-machine readiness.”
 
 ## Suggested defaults
 
@@ -37,15 +359,19 @@ The audit skill routes focused scans into its profile matrix. A focused profile 
 - **Release or broad product assessment:** `full-stack-audit` in full mode
 - **One concern (for example security, data, UI, or performance):** `full-stack-audit` with that profile
 - **Pull request or diff review:** `change-review`
+- **Branching, merge/rebase, conflicts, or history repair:** `git-and-version-control`
 - **Design iteration:** `ui-product-quality`
 - **RAG, agents, knowledge graph, or sensitive-data flow:** `data-ai-graph`, with `zero-trust-engineering` as needed
+- **Warehouse/lakehouse modelling, medallion, data vault, or orchestration design:** `data-architecture`
+- **Snowflake, Databricks, dbt, Spark, or model registry/deployment/monitoring:** `data-ai-platforms`
 - **Schema changes, SQL tuning, or ETL/backfills:** `database-and-pipelines`
 - **REST/RPC contracts, webhooks, or third-party integrations:** `api-and-integrations`, with `zero-trust-engineering` as needed
 - **Bug triage, regressions, profiling, or live incidents:** `debugging-and-incidents`
 - **Architecture map, data chart, or technical presentation:** `visual-communication`
 - **Client-ready DOCX, XLSX, PPTX, or PDF (with metadata scrubbing):** `office-documents`
 - **Test strategy, flaky tests, browser QA, or benchmarks:** `testing-and-qa`
-- **CI/CD, Docker, infrastructure config, or release rollouts:** `devops-and-operations`, with `zero-trust-engineering` as needed
+- **CI/CD, containers, runtime config, or release rollouts:** `devops-and-operations`, with `zero-trust-engineering` as needed
+- **Terraform/IaC plans or Kubernetes workloads:** `infrastructure-and-orchestration`, with `zero-trust-engineering` as needed
 - **READMEs, ADRs, runbooks, changelogs, or doc drift audits:** `docs-and-governance`
 - **Adding or auditing skills in this pack:** `skill-authoring`
 
@@ -61,7 +387,7 @@ When more than one skill applies, use the smallest relevant set. Treat their ins
 
 ## Deploying to a sensitive or controlled machine
 
-- **Copy only the `skills/` directory** onto the controlled machine. Everything under `skills/` is 100% pure Markdown with zero executable scripts, zero external URLs, zero vendor names, zero hardcoded paths, and zero invisible Unicode characters.
+- **Copy only the `skills/` directory** onto the controlled machine. Everything under `skills/` is 100% pure Markdown with zero executable scripts, zero external URLs, zero AI-client branding, zero hardcoded paths, and zero invisible Unicode characters. Platform technology names used as the subject of a skill (for example Snowflake, dbt, Terraform, Kubernetes) are allowed; AI-client product branding is not.
 - Keep `README.md`, `CHANGELOG.md`, and `evals/` on your staging/authoring machine.
 - Before every transfer, run the self-contained verification script on your staging machine:
 
@@ -102,7 +428,7 @@ Replace `~/.agents/skills` with another client's skills directory from the table
 
 3. Before installing on a sensitive or controlled machine, run `python evals/verify_pack.py` from the cloned repository (Python 3 standard library only) and confirm `RESULT: ALL CHECKS PASSED`.
 
-4. Reload the client or start a new session, then confirm the 15 skills are discovered and can be invoked by name. If a same-named skill already exists in the target directory, review it before overwriting.
+4. Reload the client or start a new session, then confirm the 19 skills are discovered and can be invoked by name. If a same-named skill already exists in the target directory, review it before overwriting.
 
 ## Using with AI clients
 
@@ -132,6 +458,16 @@ The-skill-pack/
 │   ├── api-and-integrations/SKILL.md
 │   ├── change-review/SKILL.md
 │   ├── data-ai-graph/SKILL.md
+│   ├── data-ai-platforms/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       ├── mlops-lifecycle.md
+│   │       └── platform-practices.md
+│   ├── data-architecture/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       ├── modelling-and-layers.md
+│   │       └── orchestration-and-platform-choice.md
 │   ├── database-and-pipelines/SKILL.md
 │   ├── debugging-and-incidents/SKILL.md
 │   ├── devops-and-operations/SKILL.md
@@ -145,6 +481,14 @@ The-skill-pack/
 │   ├── full-stack-audit/
 │   │   ├── SKILL.md
 │   │   └── references/
+│   ├── git-and-version-control/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       └── workflow-and-history.md
+│   ├── infrastructure-and-orchestration/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       └── iac-and-cluster-practices.md
 │   ├── office-documents/
 │   │   ├── SKILL.md
 │   │   └── references/
@@ -162,8 +506,8 @@ The-skill-pack/
 
 ## Validation and review
 
-- Run `python evals/verify_pack.py` (Python 3 standard library only, zero external dependencies) to verify frontmatter, link integrity, orphan references, cross-skill routing names, size bounds, Unicode cleanliness, zero-URL/zero-vendor DLP rules inside `skills/`, line endings, and README/scenario coverage.
-- `evals/scenarios.md` contains 42 routing, evidence, safety, and quality cases (`S01`–`S42`).
+- Run `python evals/verify_pack.py` (Python 3 standard library only, zero external dependencies) to verify frontmatter, link integrity, orphan references, cross-skill routing names, size bounds, Unicode cleanliness, zero-URL/zero-AI-client-branding DLP rules inside `skills/`, line endings, and README/scenario coverage.
+- `evals/scenarios.md` contains 54 routing, evidence, safety, and quality cases (`S01`–`S54`).
 - `evals/tabletop-results.md` records the pack's current static and tabletop checks and states what was not tested.
 - `evals/independent-review-prompt.md` is designed for another model to challenge the pack without being told the expected conclusion.
 

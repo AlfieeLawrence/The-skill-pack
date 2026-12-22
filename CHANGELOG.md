@@ -2,6 +2,20 @@
 
 All notable changes to The Skill Pack are documented in this file.
 
+## [1.3.0] - 2026-12-22
+
+### Added
+- Four new core offline-ready skills under `skills/`:
+  - `git-and-version-control` (with `references/workflow-and-history.md`) for branching strategy, pull-request flow, merge versus rebase, conflict resolution, environment sync through Git, and safe history repair.
+  - `data-architecture` (with `references/modelling-and-layers.md` and `references/orchestration-and-platform-choice.md`) for warehouse and lakehouse architecture, dimensional modelling, medallion layers, data vault, orchestration design, and platform-class choice.
+  - `data-ai-platforms` (with `references/platform-practices.md` and `references/mlops-lifecycle.md`) for Snowflake, Databricks, dbt, and Spark practice, plus model deployment, model registry, and model monitoring.
+  - `infrastructure-and-orchestration` (with `references/iac-and-cluster-practices.md`) for infrastructure as code including Terraform, and for Kubernetes workloads, networking, and rollout.
+- Expanded `evals/scenarios.md` from 42 to 54 scenarios (`S43`–`S54`) covering the four new skills and their boundaries with existing skills.
+
+### Changed
+- README now documents 19 skills, adds an outline and example requests for every skill, and records that platform technology names may appear in `skills/` while AI-client branding remains excluded.
+- Cross-routing hints updated in `engineering-workflow`, `change-review`, `debugging-and-incidents`, `database-and-pipelines`, `data-ai-graph`, `devops-and-operations`, and `full-stack-audit` reference lenses.
+
 ## [1.2.1] - 2026-12-20
 
 ### Added
