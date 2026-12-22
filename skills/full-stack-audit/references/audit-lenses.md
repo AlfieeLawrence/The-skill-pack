@@ -46,7 +46,7 @@ Inspect timeouts, retries, retry storms, circuit breaking, resource exhaustion, 
 
 ## Platform, cloud, network, and supply chain
 
-Review infrastructure definitions, identity bindings, network reachability, ingress/egress, storage permissions, encryption configuration, image/build provenance, CI permissions, artifact handling, dependency lockfiles, update policy, workflow injection, signing, secret exposure, and environment separation. Treat generated manifests as relevant when they control deployed behavior. Verify dependency advisories against authoritative current sources when reporting a specific vulnerability.
+Review infrastructure definitions, identity bindings, network reachability, ingress/egress, storage permissions, encryption configuration, image/build provenance, CI permissions, artifact handling, dependency lockfiles, update policy, workflow injection, signing, secret exposure, and environment separation. Treat generated manifests as relevant when they control deployed behavior. Verify dependency advisories against authoritative current sources when reporting a specific vulnerability. For Terraform state and Kubernetes workload review use `infrastructure-and-orchestration`.
 
 ## Operations, observability, and incident recovery
 
@@ -78,7 +78,7 @@ Trace support tools, admin panels, impersonation, break-glass access, approval w
 
 ## Machine-learning and model lifecycle
 
-When models are trained, fine-tuned, or evaluated, map data selection and consent, labeling, leakage, train/test separation, poisoning, model/version provenance, evaluation coverage, drift, rollback, retraining, and monitoring. Distinguish model-quality evidence from application authorization and security controls.
+When models are trained, fine-tuned, or evaluated, map data selection and consent, labeling, leakage, train/test separation, poisoning, model/version provenance, evaluation coverage, drift, rollback, retraining, and monitoring. Distinguish model-quality evidence from application authorization and security controls. For registry, deployment, and monitoring practice use `data-ai-platforms`.
 
 ## Cost and resource governance
 

@@ -1,6 +1,6 @@
 ---
 name: debugging-and-incidents
-description: Investigate bugs, regressions, performance bottlenecks, and production incidents through evidence-first triage, minimal reproduction, root-cause isolation, and blameless postmortems. Use when diagnosing an unknown failure or stabilizing an incident. For implementing planned features use engineering-workflow; for writing test suites use testing-and-qa; for deployment operations use devops-and-operations.
+description: Investigate bugs, regressions, performance bottlenecks, and production incidents through evidence-first triage, minimal reproduction, root-cause isolation, and blameless postmortems. Use when diagnosing an unknown failure or stabilizing an incident. For implementing planned features use engineering-workflow; for writing test suites use testing-and-qa; for deployment operations use devops-and-operations; for branching, merge versus rebase, or rewriting shared history use git-and-version-control.
 ---
 
 # Debugging and Incident Investigation

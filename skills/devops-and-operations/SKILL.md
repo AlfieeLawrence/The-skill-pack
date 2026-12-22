@@ -1,11 +1,11 @@
 ---
 name: devops-and-operations
-description: Design, implement, or review CI/CD pipelines, container builds, deployment workflows, infrastructure configuration, cross-platform scripts, and operational readiness. Use when build reproducibility, release safety, rollback, environment config, or observability is central. For security threat modeling also use zero-trust-engineering; for application features use engineering-workflow.
+description: Design, implement, or review CI/CD pipelines, container builds, deployment workflows, environment configuration, cross-platform scripts, and operational readiness. Use when build reproducibility, release safety, rollback, environment config, or observability is central. For Terraform or other infrastructure as code and for Kubernetes use infrastructure-and-orchestration; for security threat modeling also use zero-trust-engineering; for application features use engineering-workflow.
 ---
 
 # DevOps and Operations
 
-Keep builds reproducible, deployments reversible, configurations explicit, and operational actions safe across both Linux and Windows environments.
+Keep builds reproducible, deployments reversible, configurations explicit, and operational actions safe across both Linux and Windows environments. For declarative cloud resources, Terraform state, or Kubernetes cluster objects, use `infrastructure-and-orchestration`.
 
 ## 1. Establish operational scope and safety
 

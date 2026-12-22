@@ -1,6 +1,6 @@
 ---
 name: data-ai-graph
-description: Design, build, or assess data-intensive systems, knowledge graphs, RAG/search, AI agents, memory, retrieval pipelines, or graphical data products. Use when data provenance, ownership, access, retrieval quality, graph traversal, agent tools, or model-provider boundaries matter. For security-first work also use zero-trust-engineering; for relational schemas, migrations, or ETL pipelines use database-and-pipelines; for a broad codebase review use full-stack-audit.
+description: Design, build, or assess data-intensive systems, knowledge graphs, RAG/search, AI agents, memory, retrieval pipelines, or graphical data products. Use when data provenance, ownership, access, retrieval quality, graph traversal, agent tools, or model-provider boundaries matter. For security-first work also use zero-trust-engineering; for relational schemas, migrations, or ETL pipelines use database-and-pipelines; for model deployment, registry, or monitoring use data-ai-platforms; for a broad codebase review use full-stack-audit.
 ---
 
 # Data, AI, and Graph Systems

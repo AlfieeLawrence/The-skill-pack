@@ -1,11 +1,11 @@
 ---
 name: database-and-pipelines
-description: Design, modify, or review relational/analytical schemas, zero-downtime migrations, query tuning, transactions, and idempotent ETL/ELT or backfill pipelines. Use when SQL performance, migration safety, incremental loads, or data quality contracts are central. For RAG, agents, or knowledge graphs use data-ai-graph; for security threat modeling also use zero-trust-engineering.
+description: Design, modify, or review relational/analytical schemas, zero-downtime migrations, query tuning, transactions, and idempotent ETL/ELT or backfill pipelines. Use when SQL performance, migration safety, incremental loads, or data quality contracts are central. For warehouse or lakehouse modelling, medallion layers, data vault, or orchestration design use data-architecture; for Snowflake, Databricks, dbt, Spark, or MLOps use data-ai-platforms; for RAG, agents, or knowledge graphs use data-ai-graph; for security threat modeling also use zero-trust-engineering.
 ---
 
 # Database and Data Pipelines
 
-Keep schemas evolvable, migrations reversible, queries bounded, and batch or streaming pipelines idempotent and auditable.
+Keep schemas evolvable, migrations reversible, queries bounded, and batch or streaming pipelines idempotent and auditable. For warehouse or lakehouse layering, dimensional models, data vault, or platform-wide orchestration design, use `data-architecture`. For Snowflake, Databricks, dbt, Spark, or model lifecycle work, use `data-ai-platforms`.
 
 ## 1. Establish data and concurrency boundaries
 

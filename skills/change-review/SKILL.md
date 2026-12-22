@@ -1,6 +1,6 @@
 ---
 name: change-review
-description: Review a code diff, pull request, patch, or proposed implementation for correctness, security, data integrity, compatibility, regression, and operational risks. Use when asked to review or find problems without making changes. For a full codebase audit use full-stack-audit; for implementing fixes use engineering-workflow.
+description: Review a code diff, pull request, patch, or proposed implementation for correctness, security, data integrity, compatibility, regression, and operational risks. Use when asked to review or find problems without making changes. For a full codebase audit use full-stack-audit; for implementing fixes use engineering-workflow; for branching strategy, merge versus rebase, or history repair use git-and-version-control.
 ---
 
 # Change Review
