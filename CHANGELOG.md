@@ -15,6 +15,7 @@ All notable changes to The Skill Pack are documented in this file.
 ### Changed
 - README now documents 19 skills, adds an outline and example requests for every skill, and records that platform technology names may appear in `skills/` while AI-client branding remains excluded.
 - Cross-routing hints updated in `engineering-workflow`, `change-review`, `debugging-and-incidents`, `database-and-pipelines`, `data-ai-graph`, `devops-and-operations`, and `full-stack-audit` reference lenses.
+- Redrafted the four new skills after comparing them with the Agent Skills specification and public skill or practice sources. Descriptions now include user-intent triggers; references gained commit hygiene, grain and contract rules, platform gotchas, Terraform import/test practice, and Kubernetes probe and rollback limits. Sources and the resulting edits are listed in `docs/research-v1.3.0.md`.
 
 ## [1.2.1] - 2026-12-20
 

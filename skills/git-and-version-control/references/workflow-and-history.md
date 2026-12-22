@@ -2,13 +2,17 @@
 
 Use these checks after `SKILL.md` has established branch protection, publication state, and authorization.
 
-## Branch and pull-request checklist
+## Commit and pull-request checklist
 
 - Confirm the intended base branch from repository policy, not from a guess.
+- One commit does one logical thing. Separate a refactor from a behavior change when both are present.
+- The commit message explains intent. Avoid messages such as "fix", "update", or "misc".
+- Inspect the staged diff before commit. Search it for secret-like filenames and values; report matches by path only.
 - Keep the topic branch current enough that the pull request remains reviewable.
 - Separate generated artifacts, lockfile-only bumps, and behavior changes when the repository already does so.
 - A pull request description states the outcome, risk, rollback, and how the change was verified. It does not claim checks that were not run.
 - Do not push to the default branch, merge, or delete a shared branch unless the user requested that action.
+- For parallel work on two branches, prefer a second worktree over switching a dirty working tree.
 
 ## Merge, rebase, and update decisions
 
@@ -34,8 +38,11 @@ Use these checks after `SKILL.md` has established branch protection, publication
 - Accidental commit of a secret: stop further pushes, report the path and secret type without printing the value, and wait for authorization before any history rewrite or credential rotation.
 - `git push --force` or `--force-with-lease` on a shared branch requires explicit scoped authorization naming the branch.
 
-## Environment sync through Git
+## Releases and environment sync
 
+- Tag the release commit. Treat the tag as the source of truth for what consumers or environments should run.
+- If the project uses semantic versions, a breaking consumer change is a major bump even when the diff is small.
+- Write the changelog entry in the same change, grouped by user impact. A changelog is not a dump of commit subjects.
 - Treat Git as the source of truth for what should be deployed. Record the commit SHA or tag for each environment in the handoff.
 - Do not "fix production" by editing files on a server and leaving Git behind.
 - Cherry-pick only when a full merge would include unrelated work; note the original commit in the new message.

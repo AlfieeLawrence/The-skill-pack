@@ -1,6 +1,6 @@
 ---
 name: data-ai-platforms
-description: Design, implement, or review Snowflake, Databricks, dbt, and Spark workloads, plus MLOps practices such as model deployment, model registry, and model monitoring. Use when platform-specific warehouse, lakehouse, transformation, distributed compute, or model-lifecycle work is central. For warehouse or lakehouse modelling and orchestration design use data-architecture; for generic schema, migration, or ETL contracts use database-and-pipelines; for RAG, agents, or retrieval quality use data-ai-graph.
+description: Design, implement, or review Snowflake, Databricks, dbt, and Spark workloads, plus MLOps practices such as model deployment, model registry, canary traffic, and model monitoring. Use when warehouse sizing, role grants, lakehouse jobs, dbt models or tests, Spark skew, model promotion, or serving readiness is central, even if the user names only one of those platforms. For warehouse or lakehouse modelling and orchestration design use data-architecture; for generic schema, migration, or ETL contracts use database-and-pipelines; for RAG, agents, or retrieval quality use data-ai-graph.
 ---
 
 # Data and AI Platforms
@@ -16,23 +16,25 @@ Implement analytical and model workloads on the platform the repository already 
 
 ## 2. Snowflake, Databricks, dbt, and Spark
 
-- **Snowflake:** size and auto-suspend warehouses to the workload; separate load, transform, and consume warehouses when contention matters; use roles and grants rather than shared owner credentials; prefer set-based SQL, clustering keys only with evidence, and zero-copy clones for isolated experiments when policy allows.
-- **Databricks:** keep notebooks and jobs reproducible (pinned runtime, declared libraries, no hidden cluster state); use jobs or workflows for production rather than interactive runs; store durable tables in the lakehouse catalog with explicit schemas; separate interactive and job compute.
-- **dbt:** one model, one grain, declared sources, tests on keys and relationships, and incremental models with a documented unique key and late-data rule. Keep staging, intermediate, and mart layers aligned with the architecture skill. Do not put business logic only in a BI tool.
-- **Spark:** partition for the join and aggregation shape; avoid accidental wide shuffles and unbounded `collect` to the driver; prefer built-in functions over row-wise Python UDFs; write idempotent outputs by partition overwrite or merge.
+- **Snowflake:** read query evidence before resizing. Scale up when a heavy query spills; scale out when concurrent queries queue. Set auto-suspend. Separate load, transform, and consume warehouses when contention matters. Grant object rights to access roles, then grant those roles to people or jobs; do not grant privileges directly to users. Include future grants so new objects do not silently lose access.
+- **Databricks:** keep notebooks and jobs reproducible (pinned runtime, declared libraries, no hidden cluster state). Production work runs as jobs with a service identity, not as a personal interactive notebook. Store durable tables in the catalog with explicit schemas. Treat a full refresh or pipeline reset as a destructive action that needs authorization.
+- **dbt:** plan the output grain before writing SQL. Use `ref` and `source`, not hardcoded relation names. Read existing model descriptions before changing a column. Prefer extending a model over adding a new one unless grain or reuse requires a new model. Put uniqueness and not-null tests on keys; do not test every column. A rename, removal, or type change on a consumed model is breaking: version it or keep the old shape until consumers move. Select the models under change; do not run the whole project unless asked.
+- **Spark:** diagnose from the job UI or plan. Broadcast a small join side, handle skew, and let adaptive execution coalesce partitions when it is available. Prefer built-in functions over row-wise Python UDFs. Never collect a large dataset to the driver. Write idempotent outputs by partition overwrite or merge.
 
-See `references/platform-practices.md` for platform-specific review checks.
+Read `references/platform-practices.md` for the platform-specific review checks that match the repository.
 
 ## 3. Model deployment, registry, and monitoring
 
-- Register every candidate model with training data version, code revision, metrics, and owner. Promote by stage or alias; do not overwrite a production alias without a recorded evaluation.
-- Deploy through a declared endpoint or batch scoring job with input schema, timeout, and rollback to the previous registered version.
-- Monitor input drift, prediction drift, latency, error rate, and a delayed ground-truth metric where labels arrive later. Alert on contract breakage, not only on infrastructure failure.
+- Register every candidate model with training data version, code revision, metrics, input signature, and owner. Promote by stage or alias; do not overwrite a production alias without a recorded evaluation.
+- A zero-downtime version swap updates both the registry alias and the serving endpoint or batch job. Changing only one of them leaves traffic on the old version or points the alias at a version that is not served.
+- For a canary, route a declared traffic percentage to the new version and keep the previous version available for rollback.
+- Do not send traffic until the endpoint is ready and the current config update has finished. A ready flag alone can still mean the old version is serving.
+- Monitor input drift, prediction drift, latency, error rate, and a delayed ground-truth metric where labels arrive later.
 - Keep feature computation consistent between training and serving. A training-only feature is a production defect.
 - Do not send restricted data to an unapproved model endpoint. Pair with `zero-trust-engineering` when identity, tenancy, or provider boundaries are in scope.
 
-See `references/mlops-lifecycle.md` for registry, deployment, and monitoring gates.
+Read `references/mlops-lifecycle.md` when registering, promoting, serving, or monitoring a model.
 
 ## 4. Verification and handoff
 
-Verify with local or authorized non-production runs: dbt tests, Spark job plans or bounded samples, warehouse query history only when authorized, and model evaluation on approved data. Report objects changed, environment, cost or concurrency risk, promotion path, rollback, monitoring signals, and any live-platform action still requiring approval.
+Verify with local or authorized non-production runs: sample the input and output data, run focused dbt tests, inspect Spark plans on bounded samples, and evaluate models on approved data. Report objects changed, environment, cost or concurrency risk, promotion path, rollback, monitoring signals, and any live-platform action still requiring approval.

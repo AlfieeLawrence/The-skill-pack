@@ -139,41 +139,45 @@ Each entry lists what the skill contains and example requests it is meant to han
 
 ### `data-architecture`
 
-**What it is:** Analytical platform shape: models, layers, historization, orchestration, and platform class.
+**What it is:** Analytical platform shape: models, layers, historization, consumer contracts, orchestration, and platform class.
 
 **Outline:**
 1. Establish the analytical problem
-2. Choose a modelling approach (dimensional, medallion, data vault)
+2. Choose a modelling approach (dimensional, medallion, data vault, consumer contracts)
 3. Warehouse, lakehouse, and platform choice
 4. Orchestration design
 5. Handoff
-- `references/modelling-and-layers.md` — grain, SCDs, layer contracts, vault objects
+- `references/modelling-and-layers.md` — grain, star vs snowflake, SCD joins, layer responsibilities, vault objects, breaking contract changes
 - `references/orchestration-and-platform-choice.md` — graphs, quality gates, warehouse vs lakehouse
 
 **Examples:**
 - “Should finance reporting sit on a star schema or stay on operational tables?”
+- “Declare the grain and SCD behavior for customer history.”
 - “Design bronze/silver/gold layers for these source systems.”
 - “We need insert-only history from twelve sources; is data vault a fit?”
+- “Renaming this gold column will break dashboards; plan the migration window.”
 - “Choose warehouse vs lakehouse for mixed BI and data-science workloads.”
 
 ### `data-ai-platforms`
 
-**What it is:** Hands-on Snowflake, Databricks, dbt, and Spark practice, plus model deployment, registry, and monitoring.
+**What it is:** Hands-on Snowflake, Databricks, dbt, and Spark practice, plus model deployment, registry, canary serving, and monitoring.
 
 **Outline:**
 1. Establish platform and environment facts
 2. Snowflake, Databricks, dbt, and Spark
 3. Model deployment, registry, and monitoring
 4. Verification and handoff
-- `references/platform-practices.md` — per-platform review checks
-- `references/mlops-lifecycle.md` — registry record, promotion, serving consistency, monitoring
+- `references/platform-practices.md` — warehouse scale-up vs scale-out, RBAC grants, dbt refs/tests/contracts, declarative pipelines, Spark diagnosis
+- `references/mlops-lifecycle.md` — registry record, alias plus endpoint swap, canary traffic, readiness polling, monitoring
 
 **Examples:**
-- “Review this Snowflake warehouse sizing and role grants.”
+- “Snowflake queries are queuing; should we scale the warehouse up or out?”
+- “Review this Snowflake role hierarchy and future grants.”
 - “Make this Databricks notebook job reproducible and catalog-safe.”
 - “Add dbt tests and an incremental rule for late orders.”
+- “This dbt column rename will break a dashboard; version the model.”
 - “This Spark join is skewed; fix the partition strategy.”
-- “Promote a model through the registry and define drift monitors.”
+- “Promote a model through the registry, canary the endpoint, and define drift monitors.”
 
 ### `database-and-pipelines`
 
@@ -223,20 +227,22 @@ Each entry lists what the skill contains and example requests it is meant to han
 
 ### `git-and-version-control`
 
-**What it is:** Branching, pull-request flow, merge versus rebase, conflicts, environment sync through Git, and safe history repair.
+**What it is:** Branching, commits, pull-request flow, merge versus rebase, conflicts, release tags, environment sync through Git, and safe history repair.
 
 **Outline:**
 1. Establish repository and branch facts
-2. Branching and pull-request flow
+2. Commits, branches, and pull requests
 3. Merge versus rebase
 4. Conflicts, sync, and safe history repair
 5. Handoff
-- `references/workflow-and-history.md` — decision tables, conflict steps, undo rules, environment sync
+- `references/workflow-and-history.md` — commit checks, decision tables, conflict steps, undo rules, tags, environment sync
 
 **Examples:**
 - “Propose a branching and pull-request flow for this repo.”
+- “Split this mixed working tree into reviewable commits.”
 - “Should we merge or rebase this shared feature branch?”
 - “Resolve these conflicts and keep both intended behaviors.”
+- “Tag the release and write the changelog entry.”
 - “Staging is three commits behind production; sync through Git.”
 - “Undo a bad published commit without rewriting default-branch history.”
 
@@ -311,16 +317,18 @@ Each entry lists what the skill contains and example requests it is meant to han
 **What it is:** Infrastructure as code (including Terraform) and Kubernetes workload, network, and rollout practice.
 
 **Outline:**
-1. Establish scope and authority
-2. Infrastructure as code (Terraform and equivalent)
-3. Kubernetes workloads and cluster configuration
+1. Establish scope and authority, including cluster context and namespace
+2. Infrastructure as code (Terraform and equivalent): modules, lock files, plan review, import, plan-mode tests
+3. Kubernetes workloads and cluster configuration: rendered manifests, probes, security context, rollout and rollback limits
 4. Verification and handoff
-- `references/iac-and-cluster-practices.md` — plan review, state, workload checklist, rollout
+- `references/iac-and-cluster-practices.md` — plan review, state/import/tests, workload checklist, probe roles, rollout and GitOps rollback
 
 **Examples:**
 - “Review this Terraform plan before anyone applies it.”
 - “Split state by environment and stop committing secrets.”
+- “Import this existing bucket instead of recreating it.”
 - “Harden these Kubernetes manifests: probes, limits, non-root, least privilege.”
+- “The rollout is stuck; should we roll back, and what will undo not restore?”
 - “Roll out the new revision with a halt-and-rollback path.”
 
 ### `docs-and-governance`
@@ -454,6 +462,8 @@ The-skill-pack/
 ├── .gitignore
 ├── README.md
 ├── CHANGELOG.md
+├── docs/
+│   └── research-v1.3.0.md
 ├── skills/
 │   ├── api-and-integrations/SKILL.md
 │   ├── change-review/SKILL.md
